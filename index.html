@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adetola Osifowora | Software Developer</title>
+<meta name="description" content="Adetola Osifowora is a Python and Go developer in Lagos working toward a career in security engineering. Projects, skills and contact details.">
+<meta name="theme-color" content="#090910">
+<meta property="og:title" content="Adetola Osifowora | Software Developer">
+<meta property="og:description" content="Python and Go developer in Lagos, working toward security engineering.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090910'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='800' text-anchor='middle' fill='%23FF4D8D' font-family='Arial,sans-serif'%3EA%3C/text%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #090910;
+  --surface: #12121F;
+  --text: #F2F0FF;
+  --muted: #A9A6C8;
+  --violet: #7C5CFF;
+  --pink: #FF4D8D;
+  --sun: #FFD23F;
+  --mint: #2EDCA4;
+  --sky: #3BA7FF;
+  --display: "Bricolage Grotesque", "Arial Black", system-ui, sans-serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--body); font-size: 1.0625rem; line-height: 1.65; color: var(--text); background: var(--bg); overflow-x: hidden; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+.wrap { width: min(1120px, 100% - 2.5rem); margin-inline: auto; position: relative; z-index: 2; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1; letter-spacing: -0.025em; }
+
+/* background layers */
+.aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.55; will-change: transform; }
+.b1 { width: 46vw; height: 46vw; background: var(--violet); top: -12vw; left: -10vw; animation: drift1 22s ease-in-out infinite alternate; }
+.b2 { width: 38vw; height: 38vw; background: var(--pink); top: 18vh; right: -12vw; animation: drift2 26s ease-in-out infinite alternate; }
+.b3 { width: 34vw; height: 34vw; background: var(--sky); bottom: -14vw; left: 20vw; animation: drift3 30s ease-in-out infinite alternate; opacity: 0.4; }
+.b4 { width: 24vw; height: 24vw; background: var(--sun); bottom: 8vh; right: 8vw; animation: drift1 34s ease-in-out infinite alternate-reverse; opacity: 0.28; }
+@keyframes drift1 { to { transform: translate(14vw, 10vh) scale(1.2); } }
+@keyframes drift2 { to { transform: translate(-16vw, 14vh) scale(0.85); } }
+@keyframes drift3 { to { transform: translate(10vw, -16vh) scale(1.25); } }
+.grain { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.cursor-glow { position: fixed; z-index: 1; width: 520px; height: 520px; margin: -260px 0 0 -260px; left: 0; top: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(circle, rgba(124, 92, 255, 0.28), transparent 65%); transform: translate(var(--mx, -999px), var(--my, -999px)); }
+.progress { position: fixed; top: 0; left: 0; height: 4px; width: 100%; transform-origin: 0 50%; transform: scaleX(0); z-index: 50; background: linear-gradient(90deg, var(--violet), var(--pink), var(--sun)); }
+
+/* nav */
+.nav-bar { position: fixed; top: 0; inset-inline: 0; z-index: 40; backdrop-filter: blur(14px); background: rgba(9, 9, 16, 0.55); border-bottom: 1px solid rgba(242, 240, 255, 0.08); }
+.nav { display: flex; justify-content: space-between; align-items: center; padding: 0.95rem 0; gap: 1rem; flex-wrap: wrap; }
+.mark { font-family: var(--display); font-weight: 800; font-size: 1.1rem; text-decoration: none; }
+.nav ul { display: flex; gap: 1.6rem; list-style: none; }
+.nav li a { text-decoration: none; font-weight: 500; color: var(--muted); transition: color .2s; }
+.nav li a:hover { color: var(--text); }
+
+/* hero */
+.hero { min-height: 100svh; display: flex; align-items: center; padding: 7rem 0 5rem; }
+.hero-grid { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center; }
+.hello { color: var(--muted); font-weight: 500; margin-bottom: 1.2rem; }
+.hero h1 { font-size: clamp(3.4rem, 12.5vw, 10rem); line-height: 0.9; letter-spacing: -0.045em; }
+.line { display: block; overflow: hidden; padding-bottom: 0.12em; }
+.line > span {
+  display: inline-block; transform: translateY(110%);
+  background: linear-gradient(100deg, #fff 0%, #cdbfff 22%, #ff9bc0 46%, #ffe48a 70%, #fff 100%);
+  background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: rise 1s cubic-bezier(.2, .8, .2, 1) forwards, sheen 7s ease-in-out 1s infinite alternate;
+}
+.line:nth-child(2) > span { animation-delay: .18s, 1.2s; }
+.line:nth-child(2) { margin-left: clamp(0rem, 6vw, 5rem); }
+@keyframes rise { to { transform: translateY(0); } }
+@keyframes sheen { to { background-position: 100% 0; } }
+.role { margin-top: 1.8rem; font-size: clamp(1.25rem, 2.6vw, 1.7rem); font-family: var(--display); font-weight: 500; letter-spacing: -0.01em; min-height: 2.2em; }
+.role .typed { color: var(--sun); }
+.caret { display: inline-block; width: 3px; height: 1.05em; margin-left: 3px; vertical-align: -0.15em; background: var(--pink); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.intro { max-width: 32rem; color: var(--muted); margin-top: 0.4rem; }
+.cta-row { display: flex; gap: 0.9rem; flex-wrap: wrap; margin-top: 2rem; }
+.btn { display: inline-block; text-decoration: none; font-weight: 700; padding: 0.9rem 1.5rem; border-radius: 999px; border: 2px solid rgba(242, 240, 255, 0.35); transition: transform .25s, background .25s, border-color .25s; }
+.btn:hover { transform: translateY(-3px); border-color: var(--text); }
+.btn.solid { color: #12101f; border: 0; background: linear-gradient(100deg, var(--sun), var(--pink)); padding: calc(0.9rem + 2px) calc(1.5rem + 2px); }
+.btn.solid:hover { transform: translateY(-3px) scale(1.03); }
+.badge { width: clamp(150px, 19vw, 230px); aspect-ratio: 1; position: relative; }
+.badge svg { width: 100%; height: 100%; animation: spin 18s linear infinite; }
+.badge text { font-family: var(--display); font-weight: 800; font-size: 11.5px; letter-spacing: 2.2px; fill: var(--sun); }
+.badge .centre { position: absolute; inset: 31%; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-weight: 800; font-size: clamp(1.1rem, 2vw, 1.6rem); color: #12101f; background: linear-gradient(135deg, var(--sun), var(--pink)); }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* marquee */
+.marquee { overflow: hidden; border-block: 1px solid rgba(242, 240, 255, 0.12); background: rgba(18, 18, 31, 0.6); padding: 1.1rem 0; position: relative; z-index: 2; }
+.track { display: flex; width: max-content; animation: scroll 38s linear infinite; }
+.marquee:hover .track { animation-play-state: paused; }
+.track span { font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 3.4vw, 2.4rem); padding: 0 1.4rem; display: inline-flex; align-items: center; gap: 2.8rem; white-space: nowrap; letter-spacing: -0.02em; }
+.track span::after { content: ""; width: 14px; height: 14px; border-radius: 50%; background: linear-gradient(135deg, var(--pink), var(--sun)); }
+.track span:nth-child(3n+2)::after { background: linear-gradient(135deg, var(--violet), var(--sky)); }
+.track span:nth-child(3n)::after { background: linear-gradient(135deg, var(--mint), var(--sky)); }
+@keyframes scroll { to { transform: translateX(-50%); } }
+
+/* sections */
+section { padding: 6rem 0; position: relative; z-index: 2; }
+.section-title { font-size: clamp(2.4rem, 7vw, 5rem); margin-bottom: 3rem; }
+.reveal { opacity: 0; transform: translateY(34px); transition: opacity .8s ease, transform .8s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--d, 0s); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* project cards */
+.cards { display: grid; gap: 2rem; }
+.card {
+  --a: var(--sun); --b: var(--pink);
+  display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center;
+  padding: clamp(1.5rem, 4vw, 3rem); border-radius: 28px; border: 2px solid transparent;
+  background: linear-gradient(var(--surface), var(--surface)) padding-box, linear-gradient(135deg, var(--a), var(--b)) border-box;
+  transition: transform .25s ease, box-shadow .35s ease; transform-style: preserve-3d; position: relative;
+}
+.card:hover { box-shadow: 0 30px 80px -30px var(--a); }
+.card.c2 { --a: var(--violet); --b: var(--sky); }
+.card.c3 { --a: var(--mint); --b: var(--sky); }
+.card h3 { font-size: clamp(1.9rem, 4.2vw, 3rem); margin-bottom: 0.6rem; }
+.tech { display: inline-block; font-weight: 700; color: #12101f; background: linear-gradient(100deg, var(--a), var(--b)); padding: 0.2rem 0.85rem; border-radius: 999px; margin-bottom: 1.1rem; font-size: 0.95rem; }
+.card p { color: var(--muted); max-width: 34rem; margin-bottom: 0.9rem; }
+.card .note { font-size: 0.93rem; color: var(--text); opacity: 0.8; border-left: 3px solid var(--a); padding-left: 0.8rem; }
+.links { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.3rem; }
+.links a { font-weight: 700; padding: 0.6rem 1.2rem; border: 2px solid rgba(242, 240, 255, 0.35); border-radius: 999px; text-decoration: none; transition: background .25s, color .25s, border-color .25s, transform .25s; }
+.links a:hover { background: var(--text); color: var(--bg); border-color: var(--text); transform: translateY(-2px); }
+.terminal { background: #0B0B16; border-radius: 16px; padding: 1.3rem 1.4rem 1.2rem; font-family: var(--mono); font-size: 0.82rem; line-height: 1.8; overflow-x: auto; border: 1px solid rgba(242, 240, 255, 0.1); min-height: 17.5rem; }
+.dots { display: flex; gap: 6px; margin-bottom: 0.9rem; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--pink); }
+.dots i:nth-child(2) { background: var(--sun); }
+.dots i:nth-child(3) { background: var(--mint); }
+.terminal .cmd { color: var(--muted); }
+.terminal .ok { color: var(--mint); font-weight: 700; }
+.terminal .bad { color: var(--pink); font-weight: 700; }
+.terminal .tl { opacity: 0; transform: translateX(-8px); transition: opacity .3s, transform .3s; }
+.terminal .tl.on { opacity: 1; transform: none; }
+.terminal .score { margin-top: 0.6rem; font-weight: 700; color: var(--text); }
+.terminal small { display: block; margin-top: 0.8rem; color: var(--muted); font-size: 0.74rem; line-height: 1.5; }
+.facts { list-style: none; display: grid; gap: 0.8rem; }
+.facts li { background: rgba(242, 240, 255, 0.05); border: 1px solid rgba(242, 240, 255, 0.1); border-radius: 16px; padding: 1rem 1.2rem; transition: transform .25s, background .25s; }
+.facts li:hover { transform: translateX(6px); background: rgba(242, 240, 255, 0.09); }
+.facts b { font-family: var(--display); font-size: 1.12rem; display: block; color: var(--a); }
+.facts span { color: var(--muted); }
+
+/* about and timeline */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); }
+.about p { color: var(--muted); margin-bottom: 1.1rem; max-width: 34rem; }
+.big { font-family: var(--display); font-weight: 800; font-size: clamp(2.4rem, 6vw, 3.8rem); line-height: 1; margin: 0.4rem 0 2.2rem; background: linear-gradient(100deg, var(--sun), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.label { font-family: var(--display); font-weight: 800; font-size: 1.3rem; }
+.timeline { position: relative; padding-left: 2rem; margin-top: 1rem; }
+.timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 3px; border-radius: 3px; background: rgba(242, 240, 255, 0.12); }
+.timeline .fill { position: absolute; left: 6px; top: 6px; bottom: 6px; width: 3px; border-radius: 3px; background: linear-gradient(var(--violet), var(--pink), var(--sun)); transform-origin: top; transform: scaleY(0); transition: transform 1.6s cubic-bezier(.2, .8, .2, 1); }
+.timeline.in .fill { transform: scaleY(1); }
+.timeline li { list-style: none; position: relative; padding-bottom: 1.5rem; }
+.timeline li::before { content: ""; position: absolute; left: -2.05rem; top: 0.45rem; width: 15px; height: 15px; border-radius: 50%; background: var(--bg); border: 3px solid var(--pink); }
+.timeline li:nth-child(even)::before { border-color: var(--sky); }
+.timeline b { display: block; font-family: var(--display); font-size: 1.1rem; }
+.timeline span { color: var(--muted); font-size: 0.95rem; }
+
+/* contact */
+.contact { text-align: center; padding: 8rem 0 6rem; }
+.contact h2 { font-size: clamp(3rem, 11vw, 8rem); letter-spacing: -0.045em; background: linear-gradient(100deg, var(--sun), var(--pink), var(--violet), var(--sky), var(--sun)); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sheen 6s linear infinite alternate; padding-bottom: 0.1em; }
+.contact .email { font-family: var(--display); font-weight: 800; font-size: clamp(1.15rem, 3.8vw, 2.1rem); margin-top: 1.4rem; word-break: break-word; }
+.contact .email a { text-decoration: none; border-bottom: 3px solid var(--pink); transition: color .2s; }
+.contact .email a:hover { color: var(--sun); }
+.contact .links { justify-content: center; margin-top: 2rem; }
+footer { position: relative; z-index: 2; text-align: center; padding: 1.6rem 0 2rem; color: var(--muted); font-size: 0.95rem; border-top: 1px solid rgba(242, 240, 255, 0.1); }
+
+@media (max-width: 820px) {
+  .hero-grid, .card, .about-grid { grid-template-columns: 1fr; }
+  .badge { width: 150px; }
+  .nav ul { gap: 1.1rem; }
+  .line:nth-child(2) { margin-left: 0; }
+  section { padding: 4.5rem 0; }
+  .cursor-glow { display: none; }
+}
+@media (hover: none) { .cursor-glow { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .line > span { transform: none; }
+  .reveal { opacity: 1; transform: none; }
+  .terminal .tl { opacity: 1; transform: none; }
+  .timeline .fill { transform: scaleY(1); }
+  .caret { display: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor-glow" id="glow" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<div class="nav-bar">
+  <nav class="wrap nav" aria-label="Main">
+    <a class="mark" href="#top">Adetola Osifowora</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</div>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="hello">Hi, I'm</p>
+      <h1 aria-label="Adetola Osifowora"><span class="line"><span>Adetola</span></span><span class="line"><span>Osifowora</span></span></h1>
+      <p class="role" aria-live="off"><span class="typed" id="typed">Python developer</span><span class="caret" aria-hidden="true"></span></p>
+      <p class="intro">I write Python and Go, and I'm working toward a career in security engineering. Based in Lagos.</p>
+      <div class="cta-row">
+        <a class="btn solid" href="#projects">See my projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="badge" aria-label="Open to internships" role="img">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+        <text><textPath href="#circle">Open to internships • Open to internships • </textPath></text>
+      </svg>
+      <div class="centre" aria-hidden="true">Hi</div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track" id="track">
+    <span>Python</span><span>Go</span><span>Network security</span><span>pytest</span><span>GitHub Actions</span><span>NIST frameworks</span><span>Firebase</span><span>Risk management</span>
+  </div>
+</div>
+
+<main>
+  <section id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <h2 class="section-title reveal" id="projects-title">Projects</h2>
+      <div class="cards">
+
+        <article class="card c1 reveal" data-tilt>
+          <div>
+            <h3>Web Security Scanner</h3>
+            <span class="tech">Python</span>
+            <p>A command-line tool that makes one safe request to a website and checks its HTTPS setup, security headers, cookie flags, information leaks and CORS. It then grades the site from A to F and explains how to fix each problem.</p>
+            <p>It comes with 107 automated tests, JSON output, exit codes for CI pipelines and a GitHub Actions workflow.</p>
+            <p class="note">Built with AI coding assistants. I set the checks and scoring rules, ran the tests at each stage and reviewed the code.</p>
+            <div class="links"><a href="https://github.com/Osifowora/web-security-scanner">View on GitHub</a></div>
+          </div>
+          <div class="terminal" id="term" role="img" aria-label="Sample scanner output for example.com: HTTPS passes, several security headers are missing, score 35 out of 100, grade F">
+            <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="tl cmd">$ python -m scanner.cli https://example.com</div>
+            <div class="tl"><span class="ok">[PASS]</span> HTTPS</div>
+            <div class="tl"><span class="bad">[FAIL]</span> Strict-Transport-Security</div>
+            <div class="tl"><span class="bad">[FAIL]</span> Content-Security-Policy</div>
+            <div class="tl"><span class="bad">[FAIL]</span> Clickjacking protection</div>
+            <div class="tl"><span class="bad">[FAIL]</span> X-Content-Type-Options</div>
+            <div class="tl"><span class="ok">[PASS]</span> Cookie flags</div>
+            <div class="tl score">Score: <span id="score">35</span>/100&nbsp;&nbsp;Grade: F</div>
+            <small>Real run, shortened. example.com is a test domain that sends almost no security headers.</small>
+          </div>
+        </article>
+
+        <article class="card c2 reveal" data-tilt>
+          <div>
+            <h3>Stellar Contract Conformance</h3>
+            <span class="tech">Rust, Soroban</span>
+            <p>An open-source tool that checks whether a smart contract on the Stellar network actually behaves the way its token standard (SEP-41) says it should. Having the right function names isn't enough, so it tests balances, transfers, allowances, burns and events.</p>
+            <p class="note">Built with AI coding assistants. I don't write Rust myself.</p>
+            <div class="links"><a href="https://github.com/stellar-conformance-lab/contract-conformance">View on GitHub</a></div>
+          </div>
+          <ul class="facts">
+            <li><b>Command-line tool</b><span>With JSON reports for CI pipelines</span></li>
+            <li><b>Tested both ways</b><span>Against a valid contract and deliberately broken ones</span></li>
+            <li><b>Property-based tests</b><span>Plus a reusable GitHub Action</span></li>
+          </ul>
+        </article>
+
+        <article class="card c3 reveal" data-tilt>
+          <div>
+            <h3>FarmConnect</h3>
+            <span class="tech">JavaScript, Firebase</span>
+            <p>A live marketplace where farmers list fresh produce and buyers search, filter and message them directly on WhatsApp, with no middlemen. It has email and phone sign-in, reviews, a cart and database security rules that stop people editing other farmers' listings.</p>
+            <p class="note">Built with AI coding assistants. Still in development.</p>
+            <div class="links">
+              <a href="https://farmconnect11.netlify.app">Open the live site</a>
+              <a href="https://github.com/Osifowora/farmconnect11">View on GitHub</a>
+            </div>
+          </div>
+          <ul class="facts">
+            <li><b>For farmers</b><span>List produce, build a reputation through reviews</span></li>
+            <li><b>For buyers</b><span>Browse by category, compare prices, contact sellers</span></li>
+            <li><b>Next</b><span>Moving the checkout from demo mode to real payments</span></li>
+          </ul>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <div>
+        <h2 class="section-title reveal" id="about-title">About me</h2>
+        <p class="reveal">I studied Applied Physics at the University of Lagos and graduated with a CGPA of 3.69 out of 5.00 (Second Class Upper). Before moving into software I spent years on electrical diagnostics, which taught me to keep accurate logs and write clear reports.</p>
+        <p class="reveal">Now I build small, finished tools in Python and Go, and I'm studying for the Google Cybersecurity Professional Certificate, currently on Course 3 of 8, networks and network security.</p>
+        <p class="reveal">I use AI coding assistants to move quickly, and I check what they produce. I label that on every project so you know exactly what you're looking at.</p>
+        <p class="label reveal">I work in</p>
+        <div class="big reveal">Python and Go</div>
+      </div>
+      <div class="reveal">
+        <p class="label">The path so far</p>
+        <ol class="timeline" id="timeline">
+          <div class="fill" aria-hidden="true"></div>
+          <li><b>Apprentice, Fepola Integrated Services</b><span>May 2018 to December 2023. Diagnosing defects in electrical systems and writing technical reports.</span></li>
+          <li><b>BSc Applied Physics, University of Lagos</b><span>January 2020 to December 2025. CGPA 3.69/5.00.</span></li>
+          <li><b>Intern, University of Lagos Power Station</b><span>July to October 2024. Monitoring energy distribution systems and documenting anomalies.</span></li>
+          <li><b>DataCamp certificates</b><span>April 2026. Associate Data Analyst, AI Fundamentals and Data Literacy.</span></li>
+          <li><b>Google Cybersecurity Professional Certificate</b><span>In progress. Currently on Course 3 of 8.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <h2 id="contact-title" class="reveal">Let's talk</h2>
+      <p class="email reveal"><a href="mailto:osifoworaadetola02@gmail.com">osifoworaadetola02@gmail.com</a></p>
+      <div class="links reveal">
+        <a href="https://github.com/Osifowora">GitHub</a>
+        <a href="https://www.linkedin.com/in/adetolaosifowora">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>Adetola Osifowora, Lagos, Nigeria</footer>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var coarse = window.matchMedia('(hover: none)').matches;
+
+  // marquee: duplicate the items once so the loop is seamless
+  var track = document.getElementById('track');
+  if (track) track.innerHTML += track.innerHTML;
+
+  // scroll progress bar
+  var bar = document.getElementById('progress');
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (h > 0 ? window.scrollY / h : 0) + ')';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // cursor glow
+  var glow = document.getElementById('glow');
+  if (!coarse && !reduce) {
+    window.addEventListener('pointermove', function (e) {
+      glow.style.setProperty('--mx', e.clientX + 'px');
+      glow.style.setProperty('--my', e.clientY + 'px');
+    }, { passive: true });
+  }
+
+  // typed role line
+  var typed = document.getElementById('typed');
+  var roles = ['Python developer', 'Go developer', 'Aspiring security engineer'];
+  if (!reduce) {
+    var ri = 0, ci = roles[0].length, deleting = false;
+    (function tick() {
+      var word = roles[ri];
+      if (!deleting) { ci++; } else { ci--; }
+      typed.textContent = word.slice(0, ci);
+      var delay = deleting ? 40 : 85;
+      if (!deleting && ci === word.length) { delay = 1700; deleting = true; }
+      else if (deleting && ci === 0) { deleting = false; ri = (ri + 1) % roles.length; delay = 350; }
+      setTimeout(tick, delay);
+    })();
+  }
+
+  // reveal on scroll
+  var items = document.querySelectorAll('.reveal');
+  items.forEach(function (el, i) { el.style.setProperty('--d', (i % 4) * 0.08 + 's'); });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  }, { threshold: 0.15 });
+  items.forEach(function (el) { io.observe(el); });
+
+  // timeline line draws when visible
+  var tl = document.getElementById('timeline');
+  new IntersectionObserver(function (entries, o) {
+    entries.forEach(function (en) { if (en.isIntersecting) { tl.classList.add('in'); o.disconnect(); } });
+  }, { threshold: 0.3 }).observe(tl);
+
+  // terminal: lines appear one by one, then the score counts down from 100
+  var term = document.getElementById('term');
+  var scoreEl = document.getElementById('score');
+  var lines = term.querySelectorAll('.tl');
+  if (reduce) {
+    lines.forEach(function (l) { l.classList.add('on'); });
+  } else {
+    scoreEl.textContent = '100';
+    new IntersectionObserver(function (entries, o) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        o.disconnect();
+        var i = 0;
+        var t = setInterval(function () {
+          lines[i].classList.add('on');
+          i++;
+          if (i === lines.length) {
+            clearInterval(t);
+            var v = 100;
+            var c = setInterval(function () {
+              v -= 5;
+              if (v <= 35) { v = 35; clearInterval(c); }
+              scoreEl.textContent = v;
+            }, 45);
+          }
+        }, 280);
+      });
+    }, { threshold: 0.5 }).observe(term);
+  }
+
+  // card tilt
+  if (!reduce && !coarse) {
+    document.querySelectorAll('[data-tilt]').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5;
+        var y = (e.clientY - r.top) / r.height - 0.5;
+        card.style.transform = 'perspective(1100px) rotateY(' + (x * 4) + 'deg) rotateX(' + (-y * 4) + 'deg)';
+      });
+      card.addEventListener('pointerleave', function () { card.style.transform = ''; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
